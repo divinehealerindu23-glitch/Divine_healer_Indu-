@@ -103,20 +103,25 @@ const testimonials = [
   { title: "Clarity & Calm", text: "The reading named exactly what I had been carrying. I left with a clear next step and a much quieter mind.", note: "Healing journey • Delhi" },
 ];
 
-const divineMessages = [
-  { title: "Breathe & Begin Again", text: "You do not need to fix everything today. Take one gentle breath, release one heavy thought, and let light find its way back in.", focus: "Today’s focus: rest and clarity" },
-  { title: "Your Heart Already Knows", text: "The answer you keep seeking is not far away. Quiet the noise, listen to your heart, and trust the first soft truth that rises.", focus: "Today’s focus: trust your intuition" },
-  { title: "Abundance Is Opening", text: "Release the fear that you must struggle to deserve good things. Abundance begins with one brave, steady step forward.", focus: "Today’s focus: steady abundance" },
-  { title: "You Are Protected", text: "Heavy energy does not get the final word. Your light is stronger than what tried to dim it. Walk forward with your aura bright.", focus: "Today’s focus: protection and peace" },
-  { title: "Love Is Healing", text: "Where there has been distance, let kindness speak first. Healing does not rush — it returns when both hearts feel safe.", focus: "Today’s focus: gentle connection" },
-  { title: "A New Door Is Near", text: "What felt blocked was only gathering you for a better direction. Keep your heart open. The next chapter is already turning.", focus: "Today’s focus: new direction" },
-  { title: "Day 1 - New Beginning", text: "✨ Today, I release yesterday and welcome new blessings.\\nMy heart is open, my mind is calm, my path is clear.\\nDivine Healer Indu", focus: "Day 1 • New beginnings" },
-  { title: "Day 2 - Courage", text: "🔥 I am strong. I am protected. I am fearless.\\nNo negativity can touch me. I choose courage over fear today.\\nDivine Healer Indu", focus: "Day 2 • Courage over fear" },
-  { title: "Day 3 - Money & Abundance", text: "💰 Money flows to me easily and freely.\\nI am open to new income, new opportunities & new success.\\nAbundance is my birthright.\\nDivine Healer Indu", focus: "Day 3 • Money & abundance" },
-  { title: "Day 4 - Love & Healing", text: "💖 I deserve love, peace & respect.\\nI release pain, I forgive, I heal.\\nMy heart is healing beautifully.\\nDivine Healer Indu", focus: "Day 4 • Love & healing" },
-  { title: "Day 5 - Protection", text: "🛡️ I am surrounded by golden divine light.\\nEvil eye, jealousy & negativity cannot reach me.\\nI am safe, I am blessed, I am protected.\\nDivine Healer Indu", focus: "Day 5 • Protection" },
-  { title: "Day 6 - Letting Go", text: "🌙 I let go of what hurts me.\\nI cut all toxic cords and free my soul.\\nI am light, I am free, I am at peace.\\nDivine Healer Indu", focus: "Day 6 • Letting go" },
-  { title: "Day 7 - Gratitude & Manifestation", text: "🌟 I am grateful for everything I have.\\nMy wishes are already coming true.\\nThe Universe is working for me.\\nDivine Healer Indu", focus: "Day 7 • Gratitude & manifestation" },
+const gitaMessages = [
+  { chapter: 1, chapterName: "Arjuna Vishada Yoga", title: "When the Heart Feels Confused", text: "Even a moment of confusion can become the beginning of wisdom. Like Arjuna, pause, acknowledge what you feel, and seek understanding before you act.", focus: "Today’s reflection: meet confusion with honesty" },
+  { chapter: 2, chapterName: "Sankhya Yoga", title: "Focus on Your Actions", shloka: "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।\nमा कर्मफलहेतुर्भूर्मा ते सङ्गोऽस्त्वकर्मणि॥", verse: "Bhagavad Gita 2.47", meaning: "You have the right to perform your duty, but not to claim the fruits of your actions. Do not let the results be your only motive, and do not become attached to inaction.", text: "Give your sincere effort today. Do what is right with patience, and let go of the need to control every result.", focus: "Today’s reflection: sincere effort without attachment" },
+  { chapter: 3, chapterName: "Karma Yoga", title: "Let Your Actions Be Your Offering", text: "The Gita teaches the value of selfless action. Do your work with care, honesty, and a spirit of service. Small actions, done with the right intention, matter.", focus: "Today’s reflection: act with purpose" },
+  { chapter: 4, chapterName: "Jnana Karma Sannyasa Yoga", title: "Let Dharma Guide You", shloka: "यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।\nअभ्युत्थानमधर्मस्य तदात्मानं सृजाम्यहम्॥", verse: "Bhagavad Gita 4.7", meaning: "Whenever dharma declines and adharma rises, I manifest Myself.", text: "When life feels unsettled, return to truth, compassion, and what you know to be right. Let your choices reflect your values.", focus: "Today’s reflection: stand with dharma" },
+  { chapter: 5, chapterName: "Karma Sannyasa Yoga", title: "Find Peace Within", text: "Peace is not found only by stepping away from the world. Bring a calm mind to your responsibilities, release unnecessary attachment, and let your actions become lighter.", focus: "Today’s reflection: inner peace in daily life" },
+  { chapter: 6, chapterName: "Dhyana Yoga", title: "Lift Yourself with Your Own Mind", shloka: "उद्धरेदात्मनात्मानं नात्मानमवसादयेत्।\nआत्मैव ह्यात्मनो बन्धुरात्मैव रिपुरात्मनः॥", verse: "Bhagavad Gita 6.5", meaning: "Let a person raise oneself by oneself and not lower oneself. The mind can be one's friend, and the mind can also be one's enemy.", text: "Speak to yourself with care. Guide your thoughts patiently, practise a little discipline, and take one uplifting step today.", focus: "Today’s reflection: make your mind your friend" },
+  { chapter: 7, chapterName: "Jnana Vijnana Yoga", title: "See the Divine in All", text: "The seventh chapter invites us to deepen our understanding of the Divine. Look beyond appearances, stay humble, and meet life with curiosity and devotion.", focus: "Today’s reflection: awareness and devotion" },
+  { chapter: 8, chapterName: "Akshara Brahma Yoga", title: "Remember What Truly Matters", text: "What we hold in our heart shapes the direction of our life. Return your attention to what is lasting, meaningful, and worthy of your energy.", focus: "Today’s reflection: keep your highest purpose in mind" },
+  { chapter: 9, chapterName: "Raja Vidya Raja Guhya Yoga", title: "Offer Your Heart with Faith", shloka: "अनन्याश्चिन्तयन्तो मां ये जनाः पर्युपासते।\nतेषां नित्याभियुक्तानां योगक्षेमं वहाम्यहम्॥", verse: "Bhagavad Gita 9.22", meaning: "For those who worship Me with single-minded devotion, always united with Me, I provide what they lack and preserve what they have.", text: "Let your prayer be sincere and your heart steady. Do your part with faith, and remember that devotion is expressed through everyday kindness too.", focus: "Today’s reflection: faith and wholehearted devotion" },
+  { chapter: 10, chapterName: "Vibhuti Yoga", title: "Notice the Divine in Life", text: "The Gita describes the Divine presence shining through the wonders of existence. Notice beauty, wisdom, courage, and goodness wherever they appear today.", focus: "Today’s reflection: gratitude and wonder" },
+  { chapter: 11, chapterName: "Vishvarupa Darshana Yoga", title: "See the Bigger Picture", text: "The universal form reminds us that life is greater than what one moment reveals. When you feel overwhelmed, step back, soften your perspective, and remember the vastness of existence.", focus: "Today’s reflection: humility before the greater whole" },
+  { chapter: 12, chapterName: "Bhakti Yoga", title: "Choose Compassion", shloka: "अद्वेष्टा सर्वभूतानां मैत्रः करुण एव च।\nनिर्ममो निरहङ्कारः समदुःखसुखः क्षमी॥", verse: "Bhagavad Gita 12.13", meaning: "One who has no hatred toward any being, who is friendly and compassionate, free from possessiveness and ego, balanced in pleasure and pain, and forgiving, is dear to Me.", text: "Let kindness guide your words today. Practise patience, forgive where you can, and treat every being with respect.", focus: "Today’s reflection: kindness, humility, and forgiveness" },
+  { chapter: 13, chapterName: "Kshetra Kshetrajna Vibhaga Yoga", title: "Know the Field and the Knower", text: "Observe your body, thoughts, feelings, and changing circumstances with awareness. You can notice what is happening within you without being carried away by every passing thought.", focus: "Today’s reflection: self-awareness" },
+  { chapter: 14, chapterName: "Gunatraya Vibhaga Yoga", title: "Rise Beyond the Three Gunas", text: "Notice when restlessness, heaviness, or clarity is influencing you. Rather than judging yourself, become aware of these changing qualities and choose a steadier response.", focus: "Today’s reflection: awareness and balance" },
+  { chapter: 15, chapterName: "Purushottama Yoga", title: "Stay Rooted in the Eternal", text: "The Gita invites us to look beyond temporary changes and remember the deeper source of life. Let changing circumstances remind you to return to your inner values.", focus: "Today’s reflection: remember what is lasting" },
+  { chapter: 16, chapterName: "Daivasura Sampad Vibhaga Yoga", title: "Cultivate Divine Qualities", text: "Fearlessness, truthfulness, self-control, compassion, and gentleness strengthen the heart. Choose one such quality and practise it consciously today.", focus: "Today’s reflection: let your character be your strength" },
+  { chapter: 17, chapterName: "Shraddhatraya Vibhaga Yoga", title: "Let Your Faith Shape Your Choices", text: "The seventeenth chapter asks us to look at the quality of our faith, food, actions, and words. Choose what nourishes clarity, sincerity, and goodness.", focus: "Today’s reflection: mindful faith and intention" },
+  { chapter: 18, chapterName: "Moksha Sannyasa Yoga", title: "Surrender with Trust", shloka: "सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।\nअहं त्वां सर्वपापेभ्यो मोक्षयिष्यामि मा शुचः॥", verse: "Bhagavad Gita 18.66", meaning: "Abandon all forms of limited reliance and take refuge in Me alone. I shall liberate you from all sins; do not grieve.", text: "After sincere effort, release the burden of carrying everything alone. Turn toward the Divine with trust, humility, and an open heart.", focus: "Today’s reflection: surrender and trust" },
 ];
 
 const marqueeItems = ["Tarot Reading", "Akashic Reading", "Reiki Healing", "Chakra Alignment", "Aura Cleansing", "Love Healing", "Money Healing", "Numerology", "Black Magic Removal", "Career Guidance"];
@@ -135,7 +140,7 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saved, setSaved] = useState<{ name: string; service: string } | null>(null);
   const [serviceTab, setServiceTab] = useState<"Healing" | "Guidance" | "Numerology">("Healing");
-  const [messageIndex, setMessageIndex] = useState(0);
+  const [messageIndex, setMessageIndex] = useState(() => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % gitaMessages.length; });
   const [messageRevealed, setMessageRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
 
@@ -282,7 +287,7 @@ export default function App() {
     setMessageRevealed(true);
   }
 
-  const currentMessage = divineMessages[messageIndex];
+  const currentMessage = gitaMessages[messageIndex];
   const currentStory = testimonials[storyIndex];
 
   if (window.location.pathname === "/admin" || window.location.pathname === "/admin/") return <AdminPortal />;
@@ -512,16 +517,21 @@ export default function App() {
           <div className="reveal overflow-hidden rounded-[32px] border border-[rgba(212,175,55,.55)] bg-[linear-gradient(145deg,#3A1A6B,#1A0833)] p-6 shadow-[0_24px_70px_rgba(0,0,0,.35)] sm:p-10">
             <div className="grid items-center gap-8 lg:grid-cols-[.9fr_1.1fr]">
               <div>
-                <p className="text-xs font-extrabold uppercase tracking-[.28em] text-[var(--gold)]">✦ Daily Divine Message</p>
-                <h2 className="font-serif-display mt-3 text-[clamp(2rem,5vw,3.1rem)] font-bold leading-tight">A message for <span className="gold-text italic">today</span></h2>
-                <p className="mt-4 leading-relaxed text-[var(--muted)]">Pause for a moment. Let the message find you — then carry its gentle focus with you through the day.</p>
-                <button onClick={nextMessage} className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-5 py-3 font-extrabold text-[#2A0A4A] shadow-[0_0_28px_rgba(255,184,77,.4)]"><RefreshCw size={18} /> {messageRevealed ? "Reveal Another Message" : "Reveal Today’s Message"}</button>
-                <p className="mt-3 text-sm text-[var(--lavender)]">Message {messageIndex + 1} of {divineMessages.length}</p>
+                <p className="text-xs font-extrabold uppercase tracking-[.28em] text-[var(--gold)]">✦ Daily Geeta</p>
+                <h2 className="font-serif-display mt-3 text-[clamp(2rem,5vw,3.1rem)] font-bold leading-tight">Wisdom for <span className="gold-text italic">today</span></h2>
+                <p className="mt-4 leading-relaxed text-[var(--muted)]">A daily teaching from the 18 chapters of the Shrimad Bhagavad Gita. Reflect on its wisdom and carry one meaningful thought into your day.</p>
+                <button onClick={nextMessage} className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--gold)] px-5 py-3 font-extrabold text-[#2A0A4A] shadow-[0_0_28px_rgba(255,184,77,.4)]"><RefreshCw size={18} /> Read Another Teaching</button>
+                <p className="mt-3 text-sm text-[var(--lavender)]">Chapter {currentMessage.chapter} of 18</p>
               </div>
               <div key={messageIndex} className="fade-up rounded-[24px] border border-[rgba(212,175,55,.5)] bg-[rgba(26,8,51,.68)] p-6 sm:p-8">
-                <Quote className="text-[var(--gold)]" size={28} />
+                <p className="text-[10px] font-extrabold uppercase tracking-[.22em] text-[var(--gold)]">Chapter {currentMessage.chapter} · {currentMessage.chapterName}</p>
                 <h3 className="font-serif-display mt-3 text-2xl font-bold text-[var(--gold-soft)]">{currentMessage.title}</h3>
-                <p className="font-cormorant mt-3 text-xl italic leading-relaxed text-[#F2EAFB] sm:text-2xl">“{currentMessage.text}”</p>
+                {currentMessage.shloka && <div className="mt-5 rounded-2xl border border-[rgba(212,175,55,.32)] bg-black/20 p-4 sm:p-5">
+                  <p className="whitespace-pre-line text-right font-serif-display text-xl leading-[1.9] text-[#F5DFA2] sm:text-2xl">{currentMessage.shloka}</p>
+                  <p className="mt-3 text-right text-xs font-bold tracking-wide text-[var(--gold)]">{currentMessage.verse}</p>
+                  <p className="mt-3 text-sm leading-relaxed text-[#E8DDF2]"><span className="font-bold text-[var(--gold-soft)]">Meaning: </span>{currentMessage.meaning}</p>
+                </div>}
+                <p className="font-cormorant mt-5 text-xl italic leading-relaxed text-[#F2EAFB] sm:text-2xl">{currentMessage.text}</p>
                 <p className="mt-5 inline-flex rounded-full border border-[rgba(212,175,55,.5)] px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-[var(--gold-soft)]">✦ {currentMessage.focus}</p>
               </div>
             </div>
