@@ -139,7 +139,7 @@ export default function App() {
   const [formError, setFormError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saved, setSaved] = useState<{ name: string; service: string } | null>(null);
-  const [serviceTab, setServiceTab] = useState<"Healing" | "Guidance" | "Numerology">("Healing");
+  const [serviceTab, setServiceTab] = useState<"Healing" | "Guidance" | "Numerology" | "Courses">("Healing");
   const [messageIndex, setMessageIndex] = useState(() => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) % gitaMessages.length; });
   const [messageRevealed, setMessageRevealed] = useState(false);
   const [storyIndex, setStoryIndex] = useState(0);
@@ -497,16 +497,24 @@ export default function App() {
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(26,8,51,.92),rgba(42,10,74,.88)_55%,rgba(26,8,51,.94))]" aria-hidden="true" />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
             <div className="reveal flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-extrabold uppercase tracking-[.28em] text-[var(--gold)]">✦ Sacred Healing’s</p><h2 className="font-serif-display mt-3 text-[clamp(2rem,5vw,3.4rem)] font-bold">Choose Your Healing <span className="gold-text italic">Path</span></h2><p className="mt-3 max-w-2xl text-[var(--muted)]">Every card opens a door. Select a service to begin your booking, or message Indu on WhatsApp for guidance on the right path.</p><p className="mt-3 text-sm font-semibold text-[var(--gold-soft)]">Service prices are shown for information only. Consultation charges are non-refundable.</p></div><div className="flex items-center gap-2 text-sm"><MessageCircle size={18} className="text-[var(--gold)]" /><span>Book through WhatsApp • Indu confirms the details</span></div></div>
-            <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3" aria-label="Choose service type">{(["Healing", "Guidance", "Numerology"] as const).map(tab => <button key={tab} onClick={() => setServiceTab(tab)} aria-pressed={serviceTab === tab} className={`min-w-0 rounded-full border px-2 py-3 text-xs font-extrabold tracking-wide transition sm:px-6 sm:text-sm ${serviceTab === tab ? "border-[var(--gold)] bg-[var(--gold)] text-[#2A0A4A] shadow-[0_0_22px_rgba(255,184,77,.45)]" : "border-[rgba(212,175,55,.45)] bg-[rgba(26,8,51,.55)] text-[var(--lavender-soft)] hover:border-[var(--gold)]"}`}>{tab}</button>)}</div>
-            <p className="mt-4 text-sm text-[var(--muted)]" aria-live="polite">Showing {visibleServices.length} {serviceTab.toLowerCase()} services.</p>
-            <div className="mt-5 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:mt-6 sm:gap-4">
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:mt-7 sm:flex sm:flex-wrap sm:gap-3" aria-label="Choose service type">{(["Healing", "Guidance", "Numerology", "Courses"] as const).map(tab => <button key={tab} onClick={() => setServiceTab(tab)} aria-pressed={serviceTab === tab} className={`min-w-0 rounded-full border px-2 py-3 text-xs font-extrabold tracking-wide transition sm:px-6 sm:text-sm ${serviceTab === tab ? "border-[var(--gold)] bg-[var(--gold)] text-[#2A0A4A] shadow-[0_0_22px_rgba(255,184,77,.45)]" : "border-[rgba(212,175,55,.45)] bg-[rgba(26,8,51,.55)] text-[var(--lavender-soft)] hover:border-[var(--gold)]"}`}>{tab}</button>)}</div>
+{serviceTab === "Courses" ? <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2 sm:mt-6 sm:gap-7">
+              <article className="overflow-hidden rounded-3xl border border-[rgba(212,175,55,.55)] bg-[linear-gradient(165deg,rgba(67,26,112,.96),rgba(26,8,51,.98))] p-3 shadow-xl sm:p-4">
+                <img src="/images/Professional%20Tarot%20Card%20Reader%20Course.png" alt="Professional Tarot Card Reader Course poster" className="w-full rounded-2xl object-contain" loading="lazy" />
+                <h3 className="mt-4 text-center font-serif-display text-xl font-bold text-[var(--gold-soft)]">Professional Tarot Card Reader Course</h3>
+              </article>
+              <article className="overflow-hidden rounded-3xl border border-[rgba(212,175,55,.55)] bg-[linear-gradient(165deg,rgba(67,26,112,.96),rgba(26,8,51,.98))] p-3 shadow-xl sm:p-4">
+                <img src="/images/Mystical%20Black%20Magic%20Removal%20Course%20Poster.png" alt="Mystical Black Magic Removal Course poster" className="w-full rounded-2xl object-contain" loading="lazy" />
+                <h3 className="mt-4 text-center font-serif-display text-xl font-bold text-[var(--gold-soft)]">Mystical Black Magic Removal Course</h3>
+              </article>
+            </div> : <><p className="mt-4 text-sm text-[var(--muted)]" aria-live="polite">Showing {visibleServices.length} {serviceTab.toLowerCase()} services.</p><div className="mt-5 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:mt-6 sm:gap-4">
               {visibleServices.map((s) => <article key={s.name} className="tarot-card card-sheen group flex min-w-0 flex-col rounded-2xl border border-[rgba(212,175,55,.4)] bg-[linear-gradient(165deg,rgba(67,26,112,.92),rgba(49,16,85,.94))] p-4 shadow-lg sm:rounded-[24px] sm:p-5 transition hover:-translate-y-1 hover:border-[var(--gold)] hover:shadow-[0_18px_45px_rgba(255,184,77,.22)]">
                 {s.image && <div className="-mx-5 -mt-5 mb-4 overflow-hidden rounded-t-[24px] border-b border-[rgba(212,175,55,.4)]"><img src={s.image} alt={s.imageAlt || s.name} className="h-36 w-full object-cover sm:h-44" loading="lazy" /></div>}
                 <div className="flex items-start justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-[rgba(212,175,55,.45)] bg-[rgba(27,5,48,.55)] text-[var(--gold-soft)]">{s.icon}</span><span className="rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--lavender-soft)]">{s.tag}</span></div>
                 <h3 className="font-serif-display mt-3 break-words text-lg font-bold leading-snug sm:mt-4 sm:text-xl">{s.name}</h3><p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--muted)]">{s.desc}</p>{s.price && <p className="mt-3 font-extrabold text-[var(--gold-soft)]">{s.price}</p>}
                 <div className="mt-4 flex items-center gap-2 sm:mt-5"><button onClick={() => pickService(s.name)} className="flex-1 rounded-full bg-[var(--gold)] px-4 py-2.5 text-sm font-extrabold text-[#2A0A4A]">Book Now</button><a href={WHATSAPP} target="_blank" rel="noopener" aria-label={`Ask about ${s.name} on WhatsApp`} className="grid h-10 w-10 place-items-center rounded-full border border-white/20"><MessageCircle size={18} /></a></div>
               </article>)}
-            </div>
+            </div></>}
           </div>
         </section>
 
