@@ -278,7 +278,8 @@ export default function App() {
   function pickService(n: string) {
     setSelectedService(n);
     setSaved(null);
-    document.getElementById("booking")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setFormError("");
+    setBookingOpen(true);
     window.setTimeout(() => document.getElementById("name")?.focus({ preventScroll: true }), 450);
   }
 
