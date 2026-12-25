@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 
 const FIREBASE_API_KEY = process.env.FIREBASE_API_KEY || "AIzaSyBsGiw7l7gx26Ja_oBFqNj9OAorUNYSOus";
-const TEST_BOOKING_EMAILS = new Set(["divinehealerindu23@gmail.com", "dshikhs255@gmail.com"]);
+const TEST_BOOKING_EMAILS = new Set(["divinehealerindu23@gmail.com", "dshikha255@gmail.com"]);
 
 async function verifyTestBookingUser(req) {
   const authorization = req.headers.authorization || "";
