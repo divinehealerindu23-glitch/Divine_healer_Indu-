@@ -8,5 +8,20 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
+
+    // Public aggregate counter: one increment per browser (localStorage-based).
+    match /publicStats/{statId} {
+      allow read: if statId == "websiteVisitors";
+      allow create: if statId == "websiteVisitors"
+        && request.resource.data.keys().hasOnly(["count", "updatedAt"])
+        && request.resource.data.count == 1
+        && request.resource.data.updatedAt is timestamp;
+      allow update: if statId == "websiteVisitors"
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(["count", "updatedAt"])
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.updatedAt is timestamp;
+      allow delete: if false;
+    }
   }
 }
