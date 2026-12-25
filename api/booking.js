@@ -73,7 +73,14 @@ export default async function handler(req, res) {
       const raw = await upstream.text();
       let result;
       try { result = JSON.parse(raw); }
-      catch { throw new Error("The booking sheet did not return a valid response. Please try again."); }
+      catch {
+        const contentType = upstream.headers.get("content-type") || "unknown content type";
+        let finalHost = "unknown host";
+        try { finalHost = new URL(upstream.url).hostname; } catch {}
+        const detail = `Google Apps Script returned HTTP ${upstream.status} (${contentType}) after redirect to ${finalHost}.`;
+        console.error("[booking-test] Apps Script response was not JSON:", detail, "redirected:", upstream.redirected);
+        throw new Error(detail + " Check that the web app is deployed as the latest version and access is set to Anyone.");
+      }
       if (!upstream.ok || !result.success) throw new Error(result.error || "The test booking could not be saved.");
       return res.status(200).json({ success: true, bookingId: result.bookingId, status: "test", paymentStatus: "NOT PAID" });
     }
