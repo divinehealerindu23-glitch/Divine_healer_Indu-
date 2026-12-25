@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { AdminPortal, ShopSection } from "./ShopAdmin";
 import ProfilePanel from "./ProfilePanel";
 import { auth, db } from "./firebase";
-import { addDoc, collection, serverTimestamp } from "firebase/firestore";
+import { addDoc, collection, doc, onSnapshot, runTransaction, serverTimestamp } from "firebase/firestore";
 import { onAuthStateChanged, User } from "firebase/auth";
 import { MoonStar, Sparkles, MessageCircle, MapPin, Clock, Heart, Coins, Activity, Flower2, Sun, ShieldCheck, Scale, Briefcase, Compass, Hash, Users, Smartphone, ChevronDown, Check, Star, HandHeart, Eye, BookOpen, ChevronLeft, ChevronRight, Quote, RefreshCw, ShoppingBag, Menu, X } from "lucide-react";
 const tarotImage = "/images/Taro%20Cards.jpg";
@@ -128,6 +128,53 @@ const gitaMessages = [
 const marqueeItems = ["Tarot Reading", "Akashic Reading", "Reiki Healing", "Chakra Alignment", "Aura Cleansing", "Love Healing", "Money Healing", "Numerology", "Black Magic Removal", "Career Guidance"];
 
 export default function App() {
+  const [visitorCount, setVisitorCount] = useState<number | null>(null);
+  useEffect(() => {
+    const visitorRef = doc(db, "publicStats", "websiteVisitors");
+    const stopListening = onSnapshot(
+      visitorRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const count = Number(snapshot.data().count);
+          setVisitorCount(Number.isFinite(count) ? count : 0);
+        } else {
+          setVisitorCount(0);
+        }
+      },
+      (error) => console.warn("Visitor counter could not be read:", error)
+    );
+
+    const visitKey = "dhi_visitor_counted_v1";
+    let shouldCount = false;
+    try {
+      if (!window.localStorage.getItem(visitKey)) {
+        window.localStorage.setItem(visitKey, "1");
+        shouldCount = true;
+      }
+    } catch {
+      // If browser storage is unavailable, show the total without counting this visit.
+    }
+
+    if (shouldCount) {
+      runTransaction(db, async (transaction) => {
+        const snapshot = await transaction.get(visitorRef);
+        if (!snapshot.exists()) {
+          transaction.set(visitorRef, { count: 1, updatedAt: serverTimestamp() });
+          return 1;
+        }
+        const currentCount = Number(snapshot.data().count) || 0;
+        const nextCount = currentCount + 1;
+        transaction.update(visitorRef, { count: nextCount, updatedAt: serverTimestamp() });
+        return nextCount;
+      }).catch((error) => {
+        try { window.localStorage.removeItem(visitKey); } catch { /* ignore */ }
+        console.warn("Visitor counter could not be updated:", error);
+      });
+    }
+
+    return () => stopListening();
+  }, []);
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [bookingOpen, setBookingOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -638,7 +685,14 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[rgba(212,175,55,.25)] bg-[#12031F] px-4 py-12 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4"><div><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--royal-2)] text-[var(--gold-soft)]"><MoonStar /></span><span className="font-serif-display text-2xl font-bold">Divine Healer Indu</span></div><p className="mt-4 max-w-md leading-relaxed text-[var(--muted)]">Reiki Grand Master • Humkara &amp; Haleem Healer<br />Heal • Align • Manifest</p><p className="mt-4 text-sm text-[var(--muted)]">Bookings through WhatsApp • Service details confirmed personally</p><p className="mt-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--gold-soft)]">Tarot • Akashic • Reiki • Chakra • Aura</p></div><div><h3 className="font-bold text-[var(--gold-soft)]">Healing’s</h3><ul className="mt-4 space-y-2 text-sm text-[var(--muted)]"><li>Tarot &amp; Akashic Reading</li><li>Chakra, Aura &amp; Health Healing</li><li>Love, Marriage &amp; Compatibility</li><li>Money, Career &amp; Life Guidance</li><li>Numerology &amp; Black Magic Removal</li></ul></div><div><h3 className="font-bold text-[var(--gold-soft)]">Contact</h3><ul className="mt-4 space-y-3 text-sm text-[var(--muted)]"><li><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-white underline">WhatsApp Indu</a></li><li>Booking: WhatsApp only</li><li>Service details confirmed personally by Indu</li></ul><button type="button" onClick={() => setBookingOpen(true)} className="mt-5 inline-block rounded-full bg-[var(--gold)] px-5 py-2.5 text-sm font-extrabold text-[#2A0A4A]">Book Consult</button></div><div><h3 className="font-bold text-[var(--gold-soft)]">Follow &amp; Explore</h3><p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Discover more about Divine Healer Indu, watch videos and join the community.</p><ul className="mt-4 space-y-3 text-sm text-[var(--muted)]"><li><a href="https://m.youtube.com/@divinesoulIndu" target="_blank" rel="noopener noreferrer" className="text-white underline">YouTube Channel</a></li><li><a href="https://chat.whatsapp.com/EImG9I0iGGhKm3VykI6CX9?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" className="text-white underline">WhatsApp Community</a></li><li><a href="https://www.instagram.com/divine_healer_indu?knvt=MXd4Njd0N3k0M3dzaw==" target="_blank" rel="noopener noreferrer" className="text-white underline">Instagram</a></li><li><a href="https://m.facebook.com/story.php?story_fbid=pfbid0PNCdAVTTqdLftV3gt8rL8ffL5kphepsjMMAxe4FZeMpuMp1FP6uTYqTt3yWETTojl&amp;id=100009782231454&amp;mibextid=Nif5oz" target="_blank" rel="noopener noreferrer" className="text-white underline">Facebook</a></li></ul></div></div><div className="gold-line mx-auto mt-10 max-w-7xl" /><p className="mx-auto mt-6 max-w-7xl text-center text-xs text-[var(--muted)]">© {new Date().getFullYear()} Divine_healer_Indu. A space for healing, clarity, and compassionate guidance.</p>
+        <div className="mx-auto grid max-w-7xl gap-10 sm:grid-cols-2 lg:grid-cols-4"><div><div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--royal-2)] text-[var(--gold-soft)]"><MoonStar /></span><span className="font-serif-display text-2xl font-bold">Divine Healer Indu</span></div><p className="mt-4 max-w-md leading-relaxed text-[var(--muted)]">Reiki Grand Master • Humkara &amp; Haleem Healer<br />Heal • Align • Manifest</p><p className="mt-4 text-sm text-[var(--muted)]">Bookings through WhatsApp • Service details confirmed personally</p><p className="mt-2 text-xs font-bold uppercase tracking-[.2em] text-[var(--gold-soft)]">Tarot • Akashic • Reiki • Chakra • Aura</p></div><div><h3 className="font-bold text-[var(--gold-soft)]">Healing’s</h3><ul className="mt-4 space-y-2 text-sm text-[var(--muted)]"><li>Tarot &amp; Akashic Reading</li><li>Chakra, Aura &amp; Health Healing</li><li>Love, Marriage &amp; Compatibility</li><li>Money, Career &amp; Life Guidance</li><li>Numerology &amp; Black Magic Removal</li></ul></div><div><h3 className="font-bold text-[var(--gold-soft)]">Contact</h3><ul className="mt-4 space-y-3 text-sm text-[var(--muted)]"><li><a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="text-white underline">WhatsApp Indu</a></li><li>Booking: WhatsApp only</li><li>Service details confirmed personally by Indu</li></ul><button type="button" onClick={() => setBookingOpen(true)} className="mt-5 inline-block rounded-full bg-[var(--gold)] px-5 py-2.5 text-sm font-extrabold text-[#2A0A4A]">Book Consult</button></div><div><h3 className="font-bold text-[var(--gold-soft)]">Follow &amp; Explore</h3><p className="mt-2 text-xs leading-relaxed text-[var(--muted)]">Discover more about Divine Healer Indu, watch videos and join the community.</p><ul className="mt-4 space-y-3 text-sm text-[var(--muted)]"><li><a href="https://m.youtube.com/@divinesoulIndu" target="_blank" rel="noopener noreferrer" className="text-white underline">YouTube Channel</a></li><li><a href="https://chat.whatsapp.com/EImG9I0iGGhKm3VykI6CX9?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer" className="text-white underline">WhatsApp Community</a></li><li><a href="https://www.instagram.com/divine_healer_indu?knvt=MXd4Njd0N3k0M3dzaw==" target="_blank" rel="noopener noreferrer" className="text-white underline">Instagram</a></li><li><a href="https://m.facebook.com/story.php?story_fbid=pfbid0PNCdAVTTqdLftV3gt8rL8ffL5kphepsjMMAxe4FZeMpuMp1FP6uTYqTt3yWETTojl&amp;id=100009782231454&amp;mibextid=Nif5oz" target="_blank" rel="noopener noreferrer" className="text-white underline">Facebook</a></li></ul></div></div><div className="gold-line mx-auto mt-10 max-w-7xl" />
+        <div className="mx-auto mt-6 flex max-w-7xl justify-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[rgba(212,175,55,.35)] bg-[rgba(255,255,255,.04)] px-4 py-2 text-sm text-[var(--gold-soft)]" aria-live="polite" title="Approximate unique visitors counted by browser">
+            <Eye size={16} />
+            <span>Visitors</span>
+            <span className="font-semibold tabular-nums">{visitorCount === null ? "—" : visitorCount.toLocaleString("en-IN")}</span>
+          </div>
+        </div><p className="mx-auto mt-6 max-w-7xl text-center text-xs text-[var(--muted)]">© {new Date().getFullYear()} Divine_healer_Indu. A space for healing, clarity, and compassionate guidance.</p>
       </footer>
 
       {/* FLOATING */}
