@@ -148,7 +148,7 @@ export default function App() {
 
   useEffect(() => onAuthStateChanged(auth, setSignedInUser), []);
 
-  const isTestBookingUser = !!signedInUser?.emailVerified && ["divinehealerindu23@gmail.com", "dshikhs255@gmail.com"].includes((signedInUser.email || "").toLowerCase());
+  const isTestBookingUser = !!signedInUser?.emailVerified && ["divinehealerindu23@gmail.com", "dshikha255@gmail.com"].includes((signedInUser.email || "").toLowerCase());
 
   useEffect(() => {
     const els = Array.from(document.querySelectorAll(".reveal"));
