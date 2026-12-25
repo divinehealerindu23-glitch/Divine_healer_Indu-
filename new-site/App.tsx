@@ -172,9 +172,20 @@ export default function App() {
   const totalFee = 300;
 
   const whatsappText = useMemo(() => {
-    const lines = [`Hello Divine Healer Indu,`, ` `, `I would like to book a service.`, `Name: ${name || "[Your name]"}`, `Phone: ${phone || "[Your phone]"}`, `Service: ${selectedService}`, isTarot ? `Tarot option: ${readingFormat}` : "", isAkashic ? "Akashic Reading: 1 question" : "", isKnot ? `Knot: ${selectedKnot}` : "", message ? `Message: ${message}` : ""].filter(Boolean);
-    return `https://wa.me/918920702407?text=${encodeURIComponent(lines.join("\\n"))}`;
-  }, [name, phone, selectedService, selectedKnot, readingFormat, message, isTarot, isAkashic, isKnot, consultationFee, readingFee, knotPrice, totalFee]);
+    const lines = [
+      `Namaste Indu ji! 🌸`,
+      `I hope you are doing well. I would love to book a ${selectedService} session with you.`,
+      ``,
+      `My name is ${name.trim() || "[Your name]"} and you can reach me at ${phone.trim() || "[Your phone number]"}.`,
+      isTarot ? `I would like to go with the ${readingFormat} option.` : "",
+      isAkashic ? `I would like to ask one question through Akashic Reading.` : "",
+      isKnot ? `I am interested in the ${selectedKnot}.` : "",
+      message.trim() ? `\nA little more about what I am looking for: ${message.trim()}` : "",
+      ``,
+      `Please let me know the next steps and available timings. Thank you! ✨`
+    ].filter(Boolean);
+    return `https://wa.me/918920702407?text=${encodeURIComponent(lines.join("\n"))}`;
+  }, [name, phone, selectedService, selectedKnot, readingFormat, message, isTarot, isAkashic, isKnot]);
 
   async function submitBooking(e: React.FormEvent) {
     e.preventDefault();
