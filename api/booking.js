@@ -17,7 +17,7 @@ async function verifyTestBookingUser(req) {
   } catch { return false; }
 }
 
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-fsIedOfFGPjbAwdDsJDl3w8zm0XBBarw5F8STVo0RI1Y20iy0bRpdFj3Xp9YViRF6w/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzRjmMFfcRrroht49V_uS_WkvlmJHA-D8RrEPO1EHwLStD80IJyxTaQWg4EVsSEiRJciA/exec";
 const AMOUNT_PAISE = 30000;
 
 function clean(value, max = 1000) {
